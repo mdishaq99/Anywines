@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AnyWines | Party Essentials</title>
+  <style>
+    body { margin:0; font-family:Arial, sans-serif; background:#f5f5f5; }
+    header { background:#800020; color:white; padding:15px; position:sticky; top:0; }
+    nav { display:flex; justify-content:center; gap:20px; }
+    nav a { color:white; text-decoration:none; font-weight:bold; }
+    .hero { background:linear-gradient(to right,#800020,#b03060); color:white; text-align:center; padding:60px 20px; }
+    .hero h1 { margin:0; font-size:2.5em; }
+    .section { padding:40px 20px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); gap:20px; }
+    .card { background:white; padding:20px; border-radius:10px; box-shadow:0 2px 6px rgba(0,0,0,0.1); text-align:center; }
+    .card img { width:100%; border-radius:8px; margin-bottom:10px; }
+    button { background:#800020; color:white; border:none; padding:10px 15px; margin-top:10px; border-radius:5px; cursor:pointer; }
+    footer { text-align:center; background:#111; color:white; padding:20px; font-size:13px; }
+    .age-popup { position:fixed; top:0; left:0; width:100%; height:100%; background:black; color:white;
+                 display:flex; justify-content:center; align-items:center; z-index:1000; }
+  </style>
+</head>
+<body>
+
+<!-- Age Verification -->
+<div class="age-popup" id="agePopup">
+  <div>
+    <h2>Are you 21+?</h2>
+    <button onclick="enterSite()">Yes</button>
+  </div>
+</div>
+
+<!-- Header -->
+<header>
+  <nav>
+    <a href="#alcohol">Alcohol</a>
+    <a href="#snacks">Snacks</a>
+    <a href="#order">Order</a>
+  </nav>
+</header>
+
+<!-- Hero Banner -->
+<div class="hero">
+  <h1>Welcome to AnyWines</h1>
+  <p>Your one-stop party essentials store</p>
+</div>
+
+<!-- Alcohol Section -->
+<div class="section" id="alcohol">
+  <h2>Alcohol (Pickup Only)</h2>
+  <div class="grid">
+    <div class="card">
+      <img src="wine.jpg" alt="Wine">
+      <h3>Wine Collection</h3>
+      <button onclick="alert('Pickup Only. Valid ID Required.')">Reserve</button>
+    </div>
+    <div class="card">
+      <img src="whiskey.jpg" alt="Whiskey">
+      <h3>Beer & Whiskey</h3>
+      <button onclick="alert('Pickup Only. Valid ID Required.')">Reserve</button>
+    </div>
+  </div>
+  <p><small>Alcohol available for store pickup only. 21+ mandatory.</small></p>
+</div>
+
+<!-- Snacks Section -->
+<div class="section" id="snacks">
+  <h2>Snacks & Party Items (Delivery Available)</h2>
+  <div class="grid">
+    <div class="card"><img src="chips.jpg" alt="Chips"><h3>Chips & Nuts</h3><button onclick="selectItem('Chips & Nuts')">Order</button></div>
+    <div class="card"><img src="soda.jpg" alt="Soda"><h3>Soft Drinks</h3><button onclick="selectItem('Soft Drinks')">Order</button></div>
+    <div class="card"><img src="glasses.jpg" alt="Glasses"><h3>Disposable Glasses</h3><button onclick="selectItem('Glasses')">Order</button></div>
+    <div class="card"><img src="plates.jpg" alt="Plates"><h3>Spoons & Plates</h3><button onclick="selectItem('Spoons & Plates')">Order</button></div>
+  </div>
+</div>
+
+<!-- Order Form -->
+<div class="section" id="order">
+  <h2>Place Order</h2>
+  <form onsubmit="submitOrder(event)">
+    <input type="text" id="name" placeholder="Full Name" required>
+    <input type="text" id="phone" placeholder="Mobile Number" required>
+    <select id="city" required>
+      <option value="">Select City</option>
+      <option>Hyderabad</option>
+      <option>Bangalore</option>
+      <option>Mumbai</option>
+    </select>
+    <input type="text" id="address" placeholder="Delivery Address" required>
+    <input type="text" id="item" placeholder="Selected Item" required readonly>
+    <select required><option>Cash on Delivery</option></select>
+    <button type="submit">Submit Order</button>
+  </form>
+  <div id="confirmation"></div>
+</div>
+
+<!-- Footer -->
+<footer>
+  Alcohol Pickup Only | 21+ Required | State Excise Rules Apply | Party Items Available for Delivery
+</footer>
+
+<script>
+function enterSite(){ document.getElementById("agePopup").style.display="none"; }
+function selectItem(item){ document.getElementById("item").value = item; window.scrollTo(0,document.body.scrollHeight); }
+function submitOrder(event){
+  event.preventDefault();
+  const name = document.getElementById("name").value;
+  const item = document.getElementById("item").value;
+  document.getElementById("confirmation").innerHTML = `<p>Thank you <strong>${name}</strong>! Your order for <strong>${item}</strong> has been received.</p>`;
+}
+</script>
+
+</body>
+</html>
